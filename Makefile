@@ -74,10 +74,10 @@ devdeps:
 		wheel
 
 pylint:
-	pylint minimalmodbus.py -d C0103 -d C0302 -d C0330 -d C0413 -d R0902 -d R0911 -d R0912 -d R0913 -d R0914 -d R0915 -d W0613 -d W0703 -d W0707 || true
+	pylint minimalmodbus/__init__.py -d C0103 -d C0302 -d C0330 -d C0413 -d R0902 -d R0911 -d R0912 -d R0913 -d R0914 -d R0915 -d W0613 -d W0703 -d W0707 || true
 
 flake8:
-	flake8 minimalmodbus.py tests/dummy_serial.py tests/test_deltaDTB4824.py tests/test_minimalmodbus.py
+	flake8 minimalmodbus/__init__.py tests/dummy_serial.py tests/test_deltaDTB4824.py tests/test_minimalmodbus.py
 
 black:
 	python3 -m black .
@@ -86,13 +86,13 @@ ruff:
 	ruff check .
 
 docformatter:
-	docformatter -i --black minimalmodbus.py
+	docformatter -i --black minimalmodbus/__init__.py
 
 pydocstyle:
-	pydocstyle minimalmodbus.py
+	pydocstyle minimalmodbus/__init__.py
 
 mypy:
-	python3 -m mypy minimalmodbus.py tests/ --strict --no-warn-unused-ignores
+	python3 -m mypy minimalmodbus tests/ --strict --no-warn-unused-ignores
 
 test:
 	python3 tests/test_minimalmodbus.py
