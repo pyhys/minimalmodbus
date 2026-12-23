@@ -55,6 +55,7 @@ Wrong write data in response           write_register        6
 __author__ = "Jonas Berg"
 __license__ = "Apache License, Version 2.0"
 
+import os
 import sys
 import time
 from typing import Any, Callable, Dict, Tuple, Type, Union
@@ -6669,6 +6670,14 @@ ASCII_RESPONSES.update(GOOD_ASCII_RESPONSES)
 #################
 # Run the tests #
 #################
+
+
+class TestPep561Packaging(unittest.TestCase):
+    def testPyTypedMarkerExists(self) -> None:
+        self.assertIsNotNone(minimalmodbus.__file__)
+        package_dir = os.path.dirname(str(minimalmodbus.__file__))
+        self.assertTrue(os.path.isfile(os.path.join(package_dir, "py.typed")))
+
 
 if __name__ == "__main__":
     # Run all tests #

@@ -25,17 +25,17 @@ jobs:
         python tests/test_minimalmodbus.py
     - name: Run mypy
       run: |
-        mypy minimalmodbus.py tests/ --strict --no-warn-unused-ignores
+        mypy minimalmodbus tests/ --strict --no-warn-unused-ignores
     - name: Run docformatter
       run: |
-        docformatter --black minimalmodbus.py
+        docformatter --black minimalmodbus/__init__.py
     - uses: psf/black@stable
     - name: Run pydocstyle
       run: |
-        pydocstyle minimalmodbus.py
+        pydocstyle minimalmodbus/__init__.py
     - name: Run flake8 # Does not work with python 3.12-dev
       run: |
-        flake8 minimalmodbus.py tests/dummy_serial.py tests/test_deltaDTB4824.py tests/test_minimalmodbus.py
+        flake8 minimalmodbus/__init__.py tests/dummy_serial.py tests/test_deltaDTB4824.py tests/test_minimalmodbus.py
     - name: Generate coverage reports
       run: |
         coverage run tests/test_minimalmodbus.py
